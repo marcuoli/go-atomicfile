@@ -3,10 +3,10 @@
 Controlled atomic file publication for Go: explicit overwrite intent, destination-change detection, repeated checkpoints and Windows sharing-conflict errors.
 
 ```sh
-go get github.com/marcuoli/go-atomicfile@v0.1.0
+go get github.com/marcuoli/go-atomicfile@v0.1.1
 ```
 
-Requires Go 1.27.3. Package name: `atomicfile`. Licensed under [UPL 1.0](LICENSE).
+Requires Go 1.27.3. Functional import: `github.com/marcuoli/go-atomicfile/atomicfile`. Package name: `atomicfile`. Licensed under [UPL 1.0](LICENSE).
 
 ## Publish a file
 
@@ -26,7 +26,7 @@ installed, err := publication.Commit(f.Name())
 if err != nil { return fmt.Errorf("installed=%t: %w", installed, err) }
 ```
 
-The snippet is a function body using `atomicfile`, `os` and `fmt`; see the runnable [consumer example](example_test.go). `overwrite=false` refuses an existing destination and avoids overwriting a newly appeared file. Successive commits through one Publication preserve the initial overwrite decision and check previously published contents. A Commit error makes that Publication unusable; create a new one after reviewing the destination.
+The snippet is a function body using `atomicfile`, `os` and `fmt`; see the runnable [consumer example](examples/configuration/main.go). `overwrite=false` refuses an existing destination and avoids overwriting a newly appeared file. Successive commits through one Publication preserve the initial overwrite decision and check previously published contents. A Commit error makes that Publication unusable; create a new one after reviewing the destination.
 
 ## Contracts and limits
 
@@ -39,3 +39,9 @@ The snippet is a function body using `atomicfile`, `os` and `fmt`; see the runna
 - Atomic visibility depends on the underlying filesystem. The package does not promise power-loss durability, preserve the previous file's permissions/ACLs, or synchronize directory metadata. Temporary files request owner-only permissions subject to OS semantics.
 
 Read [contribution and comment conventions](CONTRIBUTING.md), [architecture](docs/architecture.md) and [code management](docs/code-management.md).
+
+## Directory layout
+
+Implementation and focused tests live in atomicfile responsibility directories. Runnable consumers live in examples/<purpose>. Existing root imports remain available as thin compatibility aliases for the published v0.1.0 API. New code imports the functional packages.
+
+Functional import: github.com/marcuoli/go-atomicfile/atomicfile. Run go run ./examples/configuration.

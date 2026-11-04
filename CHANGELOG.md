@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- PR #4: Organize implementation and tests into atomicfile packages and preserve published root APIs through thin aliases.
+- Add functional-package examples and directory-based contribution guidance; preserve behavior and typed errors.
+
 ## 0.1.0
 
 - PR #2: Introduce the public library API, compatibility tests and generic consumer examples.
