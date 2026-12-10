@@ -6,7 +6,9 @@ Controlled atomic file publication for Go: explicit overwrite intent, destinatio
 go get github.com/marcuoli/go-atomicfile@v0.1.1
 ```
 
-Requires Go 1.27.3. Functional import: `github.com/marcuoli/go-atomicfile/atomicfile`. Package name: `atomicfile`. Licensed under [UPL 1.0](LICENSE).
+Module and build requirement: Go 1.27.5. Source compatibility: Go 1.26.0 tested on Windows with a lowered probe manifest and the same dependency graph. The golang.org/x/sys dependency sets this floor.
+
+Functional import: `github.com/marcuoli/go-atomicfile/atomicfile`. Package name: `atomicfile`. Licensed under [UPL 1.0](LICENSE).
 
 ## Publish a file
 

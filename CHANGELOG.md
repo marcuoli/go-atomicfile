@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.2
+
+- Refresh Go to 1.27.5, golang.org/x/sys to v0.51.0, and validation's govulncheck to v1.11.0.
+
 - Document previewing, applying, and verifying public mirror updates through the local HTTPS helper.
 
 - Retire the superseded Gitea GitHub mirror workflow. Public mirrors use the authenticated local sync helper.
