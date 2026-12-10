@@ -3,7 +3,7 @@
 Controlled atomic file publication for Go: explicit overwrite intent, destination-change detection, repeated checkpoints and Windows sharing-conflict errors.
 
 ```sh
-go get github.com/marcuoli/go-atomicfile@v0.1.1
+go get github.com/marcuoli/go-atomicfile@v0.1.2
 ```
 
 Module and build requirement: Go 1.27.5. Source compatibility: Go 1.26.0 tested on Windows with a lowered probe manifest and the same dependency graph. The golang.org/x/sys dependency sets this floor.
